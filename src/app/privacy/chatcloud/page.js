@@ -11,9 +11,8 @@ export default function PrivacyPolicyPage() {
         <h2 className="text-xl font-semibold mt-8 mb-2">Introduction</h2>
         <p className="mb-4">
           This Privacy Policy explains how applications published by AI CLOUD
-          SOLUTIONS handle information when you use features such as chat, image
-          generation, image editing, voice input, saving content locally, and
-          sharing content. The goal is to keep data collection to a minimum and
+          SOLUTIONS handle information when you use features such as chat, voice
+          input, saving content locally, and sharing content. The goal is to keep data collection to a minimum and
           use information only to provide application functionality.
         </p>
 
@@ -31,18 +30,13 @@ export default function PrivacyPolicyPage() {
             enter in order to provide responses and requested results.
           </li>
           <li>
-            <strong>Images and Media:</strong> If you choose to upload, import,
-            generate, edit, or save images, the app may access photos, media, or
-            storage as needed to provide those features.
-          </li>
-          <li>
             <strong>Voice Input:</strong> If you choose to use voice features, the
             app may access the microphone and process speech input in order to
             convert it into text or provide related app functionality.
           </li>
           <li>
-            <strong>Generated Content and Local Content:</strong> Generated images,
-            chat history, settings, preferences, and other app content may be
+            <strong>Generated Content and Local Content:</strong> Generated
+            responses, chat history, settings, preferences, and other app content may be
             stored locally on your device so you can continue using the app and
             keep your progress.
           </li>
@@ -56,15 +50,14 @@ export default function PrivacyPolicyPage() {
         <h2 className="text-xl font-semibold mt-8 mb-2">How Information Is Used</h2>
         <p className="mb-4">
           Information processed by the app is used only to provide requested
-          functionality, such as generating responses, creating or editing images,
-          supporting voice input, enabling premium access, saving local content,
+          functionality, such as generating responses, supporting voice input, enabling premium access, saving local content,
           and improving app reliability and security.
         </p>
 
         <h2 className="text-xl font-semibold mt-8 mb-2">How Content Is Processed</h2>
         <p className="mb-4">
-          Depending on your settings and the selected feature, text, images, audio
-          input, or related content may be processed on-device or sent securely to
+          Depending on your settings and the selected feature, text, audio input, or
+          related content may be processed on-device or sent securely to
           a processing service in order to provide the requested result.
         </p>
         <p className="mb-4">
@@ -89,7 +82,7 @@ export default function PrivacyPolicyPage() {
 
         <h2 className="text-xl font-semibold mt-8 mb-2">Sharing</h2>
         <p className="mb-4">
-          The app may allow you to share text, images, or other content using your
+          The app may allow you to share text or other content using your
           device&apos;s sharing options. Shared content is sent only when you choose
           to share it.
         </p>
@@ -121,8 +114,7 @@ export default function PrivacyPolicyPage() {
         <h2 className="text-xl font-semibold mt-8 mb-2">Your Choices</h2>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>
-            You can control camera, microphone, photo, media, storage, and
-            notification access in your device settings.
+            You can control microphone, storage, and notification access in your device settings.
           </li>
           <li>
             You can delete locally stored app data by clearing the app&apos;s storage
