@@ -20,6 +20,30 @@
     if (per) per.hidden = false;
   });
 
+  // ------------------------------------------------- buying from here
+  // Someone who came from the pay page (the app opened it for them) still has
+  // that page's token in this tab. For them every plan gets a button that goes
+  // back to the pay page with that plan picked. Other visitors cannot pay here
+  // (the payment starts in the app), so for them nothing changes.
+  var payToken = '';
+  try {
+    payToken = window.sessionStorage.getItem('cloudai.pay.token') || '';
+  } catch (error) {}
+  if (payToken) {
+    Array.prototype.forEach.call(document.querySelectorAll('.plan'), function (card) {
+      var price = card.querySelector('[data-price]');
+      var plan = price && price.getAttribute('data-price');
+      if (!plan || !(Number(prices[plan]) > 0)) return;
+      var button = document.createElement('a');
+      button.className = 'btn btn-primary btn-block';
+      button.style.marginTop = '14px';
+      // The full file name: the second copy of the site does not open "pay/".
+      button.href = 'pay/index.html?plan=' + plan;
+      button.textContent = 'Выбрать';
+      card.appendChild(button);
+    });
+  }
+
   // --------------------------------------------------------------- tabs
   Array.prototype.forEach.call(document.querySelectorAll('[data-tabs]'), function (group) {
     var tabs = Array.prototype.slice.call(group.querySelectorAll('[role="tab"]'));

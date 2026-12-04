@@ -3,11 +3,14 @@
 // then asks the server for the payment page and goes there. Pressing the button
 // accepts the terms (the line under it says so), so there is no checkbox. An
 // older copy of the page that still has one keeps working.
-// The price and the plan cannot be changed from this page.
+// The price cannot be changed from this page. The plan can: a buyer who went
+// to the home page and pressed a plan there comes back with "?plan=yearly",
+// and the server gives the same phone an order for that plan.
 (function () {
   var billing = window.CloudBilling;
   var root = document.getElementById('pay');
   var token = billing.takeToken('cloudai.pay.token');
+  var wanted = (/[?&]plan=(weekly|monthly|yearly)(?:&|$)/.exec(window.location.search || '') || [])[1] || '';
 
   var form = document.getElementById('pay-form');
   var email = document.getElementById('email');
@@ -20,9 +23,28 @@
 
   var EMAIL = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,180}\.[^\s@<>"']{2,24}$/;
 
+  // The plan picked on the home page, asked for once. Whatever the answer,
+  // the page then shows the order it has.
+  function pickPlan() {
+    var plan = wanted;
+    wanted = '';
+    try {
+      window.history.replaceState(null, '', window.location.pathname);
+    } catch (error) {}
+    return billing.call('/web/plan', { token: token, plan: plan }).then(function (result) {
+      if (result.ok && result.data && result.data.token) {
+        token = result.data.token;
+        try {
+          window.sessionStorage.setItem('cloudai.pay.token', token);
+        } catch (error) {}
+      }
+    });
+  }
+
   function load() {
     if (!token) return billing.show(root, 'expired');
     billing.show(root, 'loading');
+    if (wanted) return pickPlan().then(load);
     billing.call('/web/order', { token: token }).then(function (result) {
       if (result.ok && result.data) {
         if (result.data.status === 'paid') return billing.show(root, 'paid');
