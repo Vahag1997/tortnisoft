@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud AI: помощник с ИИ для учёбы, работы и документов</title>
+  <meta name="description" content="Cloud AI отвечает на вопросы, объясняет шаг за шагом, пересказывает документы и видео, помогает с текстами и переводом. Приложение для Android и подписка Cloud AI Pro.">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Cloud AI: помощник с ИИ на каждый день">
+  <meta property="og:description" content="Отвечает на вопросы, объясняет шаг за шагом, пересказывает документы и видео, помогает с текстами и переводом.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cloudai-app.com/">
+  <meta property="og:image" content="https://cloudai-app.com/assets/img/favicon.png">
+  <link rel="canonical" href="https://cloudai-app.com/">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/lato-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body class="home">
+  <a class="skip" href="#main">К содержанию</a>
+
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="brand" href="./index.html" aria-label="Cloud AI, на главную">
+        <img src="assets/img/logo.png" alt="" width="30" height="30">
+        Cloud AI
+      </a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#features">Возможности</a>
+        <a href="#examples">Примеры</a>
+        <a href="#plans">Тарифы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="btn btn-quiet btn-small" href="https://play.google.com/store/apps/details?id=com.aicloudsolutions.cloud" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-google-play-logo"/></svg>
+        Скачать
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- First screen -->
+    <section class="hero">
+      <div class="wrap hero-center">
+        <h1>
+          Ваш ИИ-помощник
+          <span class="hero-line">для <span class="rotator" data-words="учёбы|работы|документов|видео|текстов">учёбы</span></span>
+        </h1>
+        <p class="hero-sub">Отвечает на вопросы, объясняет шаг за шагом, пересказывает документы и видео, помогает с текстами и переводом.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.aicloudsolutions.cloud" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-google-play-logo"/></svg>
+            Скачать в Google Play
+          </a>
+          <a class="text-link" href="#plans">Смотреть тарифы</a>
+        </div>
+        <ul class="proof" aria-label="Cloud AI в Google Play">
+          <li><svg class="icon icon-star" aria-hidden="true"><use href="assets/img/icons.svg#i-star-fill"/></svg><strong>4,5</strong> в Google Play</li>
+          <li><strong>100 тыс.+</strong> скачиваний</li>
+          <li><strong>86</strong> языков</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Big demo panel with tabs -->
+    <section class="showcase" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <h2 class="visually-hidden" id="demo-title">Как выглядит Cloud AI</h2>
+        <div class="stage" data-tabs>
+          <div class="tabs" role="tablist" aria-label="Возможности приложения">
+            <button class="tab is-active" type="button" role="tab" id="tab-chat" aria-controls="demo-chat" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-chat-circle-dots"/></svg>Чат</button>
+            <button class="tab" type="button" role="tab" id="tab-docs" aria-controls="demo-docs" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-file-text"/></svg>Документы</button>
+            <button class="tab" type="button" role="tab" id="tab-video" aria-controls="demo-video" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-video"/></svg>Видео</button>
+            <button class="tab" type="button" role="tab" id="tab-explain" aria-controls="demo-explain" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-scan"/></svg>Объяснения</button>
+            <button class="tab" type="button" role="tab" id="tab-text" aria-controls="demo-text" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-translate"/></svg>Тексты</button>
+            <button class="tab" type="button" role="tab" id="tab-search" aria-controls="demo-search" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-magnifying-glass"/></svg>Поиск</button>
+          </div>
+
+          <!-- Chat -->
+          <div class="demo is-active" id="demo-chat" role="tabpanel" aria-labelledby="tab-chat">
+            <div class="demo-copy">
+              <p class="eyebrow">Чат</p>
+              <h3>Чат, который понимает задачу</h3>
+              <p>Задайте вопрос своими словами. Cloud AI ответит по делу и не потеряет нить разговора.</p>
+              <ul class="ticks">
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Отвечает на вашем языке</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Помнит, о чём шла речь</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Объясняет простыми словами</li>
+              </ul>
+              <a class="btn btn-quiet btn-small demo-cta" href="https://play.google.com/store/apps/details?id=com.aicloudsolutions.cloud" rel="noopener">Попробовать в приложении<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+            <div class="demo-visual" aria-hidden="true">
+              <div class="ph">
+                <div class="ph-screen">
+                  <div class="ph-bar"><svg class="icon"><use href="assets/img/icons.svg#i-list"/></svg><span>Cloud AI</span><svg class="icon"><use href="assets/img/icons.svg#i-note-pencil"/></svg></div>
+                  <div class="ph-body">
+                    <p class="msg-user">Составь план подготовки к экзамену по истории на 2 недели</p>
+                    <div class="msg-ai">
+                      <p class="msg-title">План на 14 дней</p>
+                      <ul>
+                        <li><b>Дни 1–5.</b> Темы по порядку, по одной в день</li>
+                        <li><b>Дни 6–10.</b> Даты и карты, короткие тесты</li>
+                        <li><b>Дни 11–13.</b> Повторение слабых мест</li>
+                        <li><b>День 14.</b> Отдых и лёгкий обзор</li>
+                      </ul>
+                      <p>Хотите расписание по часам?</p>
+                    </div>
+                    <p class="msg-user">Да, и добавь перерывы</p>
+                    <div class="msg-ai">
+                      <p><b>День 1.</b> 17:00–17:45 тема, перерыв 15 минут, 18:00–18:30 короткий тест.</p>
+                    </div>
+                    <div class="chips"><span class="chip">Сделать тест</span><span class="chip">Короче</span></div>
+                  </div>
+                  <div class="ph-composer"><span class="ph-plus"><svg class="icon"><use href="assets/img/icons.svg#i-plus"/></svg></span><span class="ph-input">Спросите что угодно</span><svg class="icon"><use href="assets/img/icons.svg#i-microphone"/></svg><span class="ph-send"><svg class="icon"><use href="assets/img/icons.svg#i-arrow-up"/></svg></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Documents -->
+          <div class="demo" id="demo-docs" role="tabpanel" aria-labelledby="tab-docs">
+            <div class="demo-copy">
+              <p class="eyebrow">Документы</p>
+              <h3>Документы без долгого чтения</h3>
+              <p>Загрузите файл и получите краткий пересказ, главные мысли и ответы на вопросы по тексту.</p>
+              <ul class="ticks">
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>PDF, Word и фото страниц</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Вопросы по содержанию</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Перевод файла целиком</li>
+              </ul>
+              <a class="btn btn-quiet btn-small demo-cta" href="https://play.google.com/store/apps/details?id=com.aicloudsolutions.cloud" rel="noopener">Попробовать в приложении<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+            <div class="demo-visual" aria-hidden="true">
+              <div class="ph">
+                <div class="ph-screen">
+                  <div class="ph-bar"><svg class="icon"><use href="assets/img/icons.svg#i-arrow-left"/></svg><span>Файл</span><svg class="icon"><use href="assets/img/icons.svg#i-note-pencil"/></svg></div>
+                  <div class="ph-body">
+                    <div class="chip-file"><span class="badge badge-blue"><svg class="icon"><use href="assets/img/icons.svg#i-file-pdf"/></svg></span><span><b>Отчёт за 3 квартал.pdf</b><small>24 страницы</small></span></div>
+                    <div class="card-sum">
+                      <p class="label">Главное</p>
+                      <p class="msg-title">Выручка выросла на 12%</p>
+                      <ul>
+                        <li>Две трети роста дали новые клиенты</li>
+                        <li>Расходы на доставку выше плана</li>
+                        <li>Цель на год остаётся прежней</li>
+                      </ul>
+                    </div>
+                    <p class="msg-user">Какая цель на год?</p>
+                    <div class="msg-ai"><p>В отчёте цель одна: рост выручки на 15%. Она на странице 3.</p></div>
+                    <div class="chips"><span class="chip">Перевести</span><span class="chip">Короче</span></div>
+                  </div>
+                  <div class="ph-composer"><span class="ph-plus"><svg class="icon"><use href="assets/img/icons.svg#i-plus"/></svg></span><span class="ph-input">Вопрос по документу</span><svg class="icon"><use href="assets/img/icons.svg#i-microphone"/></svg><span class="ph-send"><svg class="icon"><use href="assets/img/icons.svg#i-arrow-up"/></svg></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video -->
+          <div class="demo" id="demo-video" role="tabpanel" aria-labelledby="tab-video">
+            <div class="demo-copy">
+              <p class="eyebrow">Видео</p>
+              <h3>Видео без долгого просмотра</h3>
+              <p>Вставьте ссылку на ролик и получите главное: идеи, главы и ответы.</p>
+              <ul class="ticks">
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Главные мысли коротко</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Разбивка по главам</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Вопросы по содержанию ролика</li>
+              </ul>
+              <a class="btn btn-quiet btn-small demo-cta" href="https://play.google.com/store/apps/details?id=com.aicloudsolutions.cloud" rel="noopener">Попробовать в приложении<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+            <div class="demo-visual" aria-hidden="true">
+              <div class="ph">
+                <div class="ph-screen">
+                  <div class="ph-bar"><svg class="icon"><use href="assets/img/icons.svg#i-arrow-left"/></svg><span>Видео</span><svg class="icon"><use href="assets/img/icons.svg#i-note-pencil"/></svg></div>
+                  <div class="ph-body">
+                    <div class="video-card"><span class="video-thumb"><svg class="icon"><use href="assets/img/icons.svg#i-play-fill"/></svg></span><span><b>Как устроена память</b><small>Лекция · 48 минут</small></span></div>
+                    <div class="card-sum">
+                      <p class="label">Главные идеи</p>
+                      <ul>
+                        <li>Память работает в три этапа</li>
+                        <li>Повторение важнее зубрёжки</li>
+                        <li>Сон закрепляет новое</li>
+                      </ul>
+                    </div>
+                    <ol class="chapters">
+                      <li><span>1</span>Виды памяти</li>
+                      <li><span>2</span>Почему мы забываем</li>
+                      <li><span>3</span>Как запоминать надолго</li>
+                    </ol>
+                    <p class="msg-user">О чём вторая глава?</p>
+                    <div class="msg-ai"><p>О том, почему новое быстро стирается, если его не повторять.</p></div>
+                  </div>
+                  <div class="ph-composer"><span class="ph-plus"><svg class="icon"><use href="assets/img/icons.svg#i-plus"/></svg></span><span class="ph-input">Вопрос по видео</span><svg class="icon"><use href="assets/img/icons.svg#i-microphone"/></svg><span class="ph-send"><svg class="icon"><use href="assets/img/icons.svg#i-arrow-up"/></svg></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step by step -->
+          <div class="demo" id="demo-explain" role="tabpanel" aria-labelledby="tab-explain">
+            <div class="demo-copy">
+              <p class="eyebrow">Объяснения</p>
+              <h3>Объяснения шаг за шагом</h3>
+              <p>Сфотографируйте задание или задайте вопрос. Cloud AI объяснит ход рассуждений простыми словами.</p>
+              <ul class="ticks">
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Фото страницы или текст</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Каждый шаг с пояснением</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Можно переспросить непонятное</li>
+              </ul>
+              <a class="btn btn-quiet btn-small demo-cta" href="https://play.google.com/store/apps/details?id=com.aicloudsolutions.cloud" rel="noopener">Попробовать в приложении<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+            <div class="demo-visual" aria-hidden="true">
+              <div class="ph">
+                <div class="ph-screen">
+                  <div class="ph-bar"><svg class="icon"><use href="assets/img/icons.svg#i-list"/></svg><span>Cloud AI</span><svg class="icon"><use href="assets/img/icons.svg#i-note-pencil"/></svg></div>
+                  <div class="ph-body">
+                    <div class="paper"><small>Фото страницы</small><b>Теорема Пифагора</b><span>a² + b² = c²</span></div>
+                    <ol class="steps-mini">
+                      <li><span>1</span><p><b>Что есть.</b> В прямоугольном треугольнике два катета и гипотенуза.</p></li>
+                      <li><span>2</span><p><b>Правило.</b> Квадраты катетов в сумме равны квадрату гипотенузы.</p></li>
+                      <li><span>3</span><p><b>Пример.</b> Катеты 3 и 4: 9 + 16 = 25, значит гипотенуза равна 5.</p></li>
+                    </ol>
+                    <p class="msg-user">А если катеты 6 и 8?</p>
+                    <div class="msg-ai"><p>Тот же путь: 36 + 64 = 100, значит гипотенуза равна 10.</p></div>
+                  </div>
+                  <div class="ph-composer"><span class="ph-plus"><svg class="icon"><use href="assets/img/icons.svg#i-camera"/></svg></span><span class="ph-input">Что непонятно?</span><svg class="icon"><use href="assets/img/icons.svg#i-microphone"/></svg><span class="ph-send"><svg class="icon"><use href="assets/img/icons.svg#i-arrow-up"/></svg></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Texts and translation -->
+          <div class="demo" id="demo-text" role="tabpanel" aria-labelledby="tab-text">
+            <div class="demo-copy">
+              <p class="eyebrow">Тексты</p>
+              <h3>Тексты и перевод</h3>
+              <p>Письма, эссе, правки и перевод с сохранением смысла и оформления.</p>
+              <ul class="ticks">
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Нужный тон: деловой или дружеский</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Правки и сокращение</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Перевод без потери смысла</li>
+              </ul>
+              <a class="btn btn-quiet btn-small demo-cta" href="https://play.google.com/store/apps/details?id=com.aicloudsolutions.cloud" rel="noopener">Попробовать в приложении<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+            <div class="demo-visual" aria-hidden="true">
+              <div class="ph">
+                <div class="ph-screen">
+                  <div class="ph-bar"><svg class="icon"><use href="assets/img/icons.svg#i-list"/></svg><span>Cloud AI</span><svg class="icon"><use href="assets/img/icons.svg#i-note-pencil"/></svg></div>
+                  <div class="ph-body">
+                    <p class="msg-user">Сделай письмо вежливее и переведи на английский</p>
+                    <div class="card-sum">
+                      <p class="label">Русский</p>
+                      <p>Здравствуйте, Анна! Спасибо за быстрый ответ. Удобно ли вам созвониться в четверг?</p>
+                    </div>
+                    <div class="card-sum">
+                      <p class="label">English</p>
+                      <p>Hello Anna! Thank you for the quick reply. Would Thursday work for a call?</p>
+                    </div>
+                    <p class="msg-user">Сделай короче</p>
+                    <div class="card-sum">
+                      <p class="label">Коротко</p>
+                      <p>Анна, спасибо! Созвонимся в четверг?</p>
+                    </div>
+                    <div class="chips"><span class="chip">Дружелюбнее</span><span class="chip">На немецкий</span></div>
+                  </div>
+                  <div class="ph-composer"><span class="ph-plus"><svg class="icon"><use href="assets/img/icons.svg#i-plus"/></svg></span><span class="ph-input">Спросите что угодно</span><svg class="icon"><use href="assets/img/icons.svg#i-microphone"/></svg><span class="ph-send"><svg class="icon"><use href="assets/img/icons.svg#i-arrow-up"/></svg></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Web search -->
+          <div class="demo" id="demo-search" role="tabpanel" aria-labelledby="tab-search">
+            <div class="demo-copy">
+              <p class="eyebrow">Поиск</p>
+              <h3>Поиск в интернете</h3>
+              <p>Когда нужен свежий факт, помощник находит его в сети и показывает источники.</p>
+              <ul class="ticks">
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Свежие данные из сети</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Ссылки на источники</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Короткий вывод вместо десяти вкладок</li>
+              </ul>
+              <a class="btn btn-quiet btn-small demo-cta" href="https://play.google.com/store/apps/details?id=com.aicloudsolutions.cloud" rel="noopener">Попробовать в приложении<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+            <div class="demo-visual" aria-hidden="true">
+              <div class="ph">
+                <div class="ph-screen">
+                  <div class="ph-bar"><svg class="icon"><use href="assets/img/icons.svg#i-list"/></svg><span>Cloud AI</span><svg class="icon"><use href="assets/img/icons.svg#i-note-pencil"/></svg></div>
+                  <div class="ph-body">
+                    <p class="msg-user">Найди свежие новости про электромобили</p>
+                    <p class="searching"><svg class="icon"><use href="assets/img/icons.svg#i-globe"/></svg>Ищу в интернете</p>
+                    <div class="msg-ai">
+                      <p class="msg-title">Главное за неделю</p>
+                      <ul>
+                        <li>Новые модели и цены</li>
+                        <li>Зарядные станции в городах</li>
+                        <li>Что говорят эксперты</li>
+                      </ul>
+                    </div>
+                    <div class="chips"><span class="chip chip-source"><b>1</b>Новости</span><span class="chip chip-source"><b>2</b>Обзор</span><span class="chip chip-source"><b>3</b>Статья</span></div>
+                    <div class="msg-ai"><p>Рассказать подробнее про любую из тем?</p></div>
+                    <p class="msg-user">Про зарядки</p>
+                    <div class="msg-ai"><p>В больших городах станций стало больше. Точные адреса есть в источнике 2.</p></div>
+                    <div class="chips"><span class="chip">Про цены</span><span class="chip">Короче</span></div>
+                  </div>
+                  <div class="ph-composer"><span class="ph-plus"><svg class="icon"><use href="assets/img/icons.svg#i-plus"/></svg></span><span class="ph-input">Спросите что угодно</span><svg class="icon"><use href="assets/img/icons.svg#i-microphone"/></svg><span class="ph-send"><svg class="icon"><use href="assets/img/icons.svg#i-arrow-up"/></svg></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 class="section-title">Что умеет Cloud AI</h2>
+          <p class="section-accent">Один помощник для разных задач</p>
+        </header>
+        <div class="bento">
+          <article class="tile tile-wide">
+            <div class="tile-copy">
+              <h3>Документы и PDF</h3>
+              <p>Загрузите файл и получите краткий пересказ, главные мысли и ответы на вопросы по тексту.</p>
+            </div>
+            <div class="art art-files" aria-hidden="true">
+              <span class="file-card file-pdf"><svg class="icon"><use href="assets/img/icons.svg#i-file-pdf"/></svg>PDF</span>
+              <span class="file-card file-doc"><svg class="icon"><use href="assets/img/icons.svg#i-file-doc"/></svg>Word</span>
+              <span class="file-card file-img"><svg class="icon"><use href="assets/img/icons.svg#i-image"/></svg>Фото</span>
+              <div class="art-note"><b>Главное</b><i></i><i></i><i></i></div>
+            </div>
+          </article>
+
+          <article class="tile tile-wide">
+            <div class="tile-copy">
+              <h3>Видео без долгого просмотра</h3>
+              <p>Вставьте ссылку на ролик и получите главное: идеи, главы и ответы.</p>
+            </div>
+            <div class="art art-video" aria-hidden="true">
+              <span class="video-big"><svg class="icon"><use href="assets/img/icons.svg#i-play-fill"/></svg></span>
+              <ol class="chapters">
+                <li><span>1</span>Виды памяти</li>
+                <li><span>2</span>Почему мы забываем</li>
+                <li><span>3</span>Как запоминать</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="tile tile-wide">
+            <div class="tile-copy">
+              <h3>Объяснения шаг за шагом</h3>
+              <p>Сфотографируйте задание или задайте вопрос. Cloud AI объяснит ход рассуждений простыми словами.</p>
+            </div>
+            <div class="art art-steps" aria-hidden="true">
+              <p><span>1</span>Что есть</p>
+              <p><span>2</span>Какое правило</p>
+              <p><span>3</span>Пример с числами</p>
+            </div>
+          </article>
+
+          <article class="tile tile-wide">
+            <div class="tile-copy">
+              <h3>Тексты и перевод</h3>
+              <p>Письма, эссе, правки и перевод с сохранением смысла и оформления.</p>
+            </div>
+            <div class="art art-tone" aria-hidden="true">
+              <span class="chip is-on">Деловой</span>
+              <span class="chip">Дружеский</span>
+              <span class="chip">Короче</span>
+              <span class="chip">Подробнее</span>
+              <span class="chip">На английский</span>
+              <span class="chip">Без ошибок</span>
+            </div>
+          </article>
+
+          <article class="tile">
+            <h3>Поиск в интернете</h3>
+            <p>Когда нужен свежий факт, помощник находит его в сети и показывает источники.</p>
+            <div class="art art-search" aria-hidden="true">
+              <span><svg class="icon"><use href="assets/img/icons.svg#i-magnifying-glass"/></svg>Ищу: «новости про электромобили»</span>
+            </div>
+          </article>
+
+          <article class="tile">
+            <h3>Перевод файлов</h3>
+            <p>Переводит документ целиком, от первой до последней страницы.</p>
+            <div class="art art-translate" aria-hidden="true">
+              <span class="lang">RU</span>
+              <svg class="icon"><use href="assets/img/icons.svg#i-arrow-right"/></svg>
+              <span class="lang is-on">EN</span>
+            </div>
+          </article>
+
+          <article class="tile">
+            <h3>Создание документов</h3>
+            <p>Опишите, что нужно. Cloud AI подготовит документ.</p>
+            <div class="art art-create" aria-hidden="true">
+              <span class="doc-sheet"><i></i><i></i><i></i><i></i></span>
+              <span class="doc-done"><svg class="icon"><use href="assets/img/icons.svg#i-check"/></svg>Готово</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Examples -->
+    <section class="section" id="examples">
+      <div class="wrap">
+        <div class="panel-xl" data-tabs>
+          <header class="section-head">
+            <h2 class="section-title">Где пригодится Cloud AI</h2>
+            <p class="section-lead">Примеры задач, с которыми он помогает</p>
+          </header>
+          <div class="tabs" role="tablist" aria-label="Примеры задач">
+            <button class="tab is-active" type="button" role="tab" id="tab-study" aria-controls="case-study" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-graduation-cap"/></svg>Учёба</button>
+            <button class="tab" type="button" role="tab" id="tab-work" aria-controls="case-work" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-briefcase"/></svg>Работа</button>
+            <button class="tab" type="button" role="tab" id="tab-files" aria-controls="case-files" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-files"/></svg>Документы</button>
+            <button class="tab" type="button" role="tab" id="tab-write" aria-controls="case-write" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-pencil-simple"/></svg>Тексты</button>
+            <button class="tab" type="button" role="tab" id="tab-life" aria-controls="case-life" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-coffee"/></svg>Быт</button>
+          </div>
+
+          <div class="case is-active" id="case-study" role="tabpanel" aria-labelledby="tab-study">
+            <div class="case-copy">
+              <h3>Учёба</h3>
+              <p>Разобрать сложную тему, подготовиться к экзамену, сделать конспект лекции. Cloud AI объясняет по шагам и не торопит.</p>
+              <a class="btn btn-quiet btn-small" href="https://play.google.com/store/apps/details?id=com.aicloudsolutions.cloud" rel="noopener">Скачать приложение<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+            <ul class="case-cards">
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-list-checks"/></svg></span><b>План к экзамену</b><small>Расписание по дням</small></li>
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-lightbulb"/></svg></span><b>Объяснение темы</b><small>Простыми словами, шаг за шагом</small></li>
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-notepad"/></svg></span><b>Конспект лекции</b><small>Из видео или файла</small></li>
+            </ul>
+          </div>
+
+          <div class="case" id="case-work" role="tabpanel" aria-labelledby="tab-work">
+            <div class="case-copy">
+              <h3>Работа</h3>
+              <p>Письма, итоги встреч, идеи для презентации. Опишите задачу, а Cloud AI подготовит черновик.</p>
+              <a class="btn btn-quiet btn-small" href="https://play.google.com/store/apps/details?id=com.aicloudsolutions.cloud" rel="noopener">Скачать приложение<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+            <ul class="case-cards">
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-envelope-simple"/></svg></span><b>Письмо клиенту</b><small>Вежливо и по делу</small></li>
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-users-three"/></svg></span><b>Итоги встречи</b><small>Договорённости и следующие шаги</small></li>
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-presentation-chart"/></svg></span><b>Идеи для презентации</b><small>Структура и тезисы</small></li>
+            </ul>
+          </div>
+
+          <div class="case" id="case-files" role="tabpanel" aria-labelledby="tab-files">
+            <div class="case-copy">
+              <h3>Документы</h3>
+              <p>Длинный отчёт, договор или инструкция. Cloud AI перескажет главное и ответит на вопросы по тексту.</p>
+              <a class="btn btn-quiet btn-small" href="https://play.google.com/store/apps/details?id=com.aicloudsolutions.cloud" rel="noopener">Скачать приложение<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+            <ul class="case-cards">
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-file-text"/></svg></span><b>Пересказ отчёта</b><small>Главные мысли и цифры</small></li>
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-question"/></svg></span><b>Вопросы по договору</b><small>Где что написано</small></li>
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-translate"/></svg></span><b>Перевод файла</b><small>На нужный язык</small></li>
+            </ul>
+          </div>
+
+          <div class="case" id="case-write" role="tabpanel" aria-labelledby="tab-write">
+            <div class="case-copy">
+              <h3>Тексты</h3>
+              <p>Пост, резюме, поздравление или правка готового текста. Выберите тон, а Cloud AI подберёт слова.</p>
+              <a class="btn btn-quiet btn-small" href="https://play.google.com/store/apps/details?id=com.aicloudsolutions.cloud" rel="noopener">Скачать приложение<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+            <ul class="case-cards">
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-megaphone-simple"/></svg></span><b>Пост для соцсетей</b><small>Коротко и живо</small></li>
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-identification-card"/></svg></span><b>Резюме</b><small>Под нужную вакансию</small></li>
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-text-aa"/></svg></span><b>Правка текста</b><small>Ошибки и стиль</small></li>
+            </ul>
+          </div>
+
+          <div class="case" id="case-life" role="tabpanel" aria-labelledby="tab-life">
+            <div class="case-copy">
+              <h3>Быт</h3>
+              <p>План поездки, ужин из того, что есть дома, тёплые слова к празднику. Спросите, как спросили бы друга.</p>
+              <a class="btn btn-quiet btn-small" href="https://play.google.com/store/apps/details?id=com.aicloudsolutions.cloud" rel="noopener">Скачать приложение<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+            <ul class="case-cards">
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-airplane-tilt"/></svg></span><b>План поездки</b><small>Маршрут по дням</small></li>
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-cooking-pot"/></svg></span><b>Идея для ужина</b><small>Из того, что есть дома</small></li>
+              <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-gift"/></svg></span><b>Поздравление</b><small>Тёплые слова к празднику</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="section" id="numbers">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 class="section-title">Cloud AI в цифрах</h2>
+          <p class="section-lead">Данные Google Play и приложения, ноябрь 2026 г.</p>
+        </header>
+        <ul class="stats">
+          <li><strong>100 тыс.+</strong><span>скачиваний</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-download-simple"/></svg></li>
+          <li><strong>4,5</strong><span>оценка в Google Play</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-star-fill"/></svg></li>
+          <li><strong>5,8 тыс.</strong><span>отзывов</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-chats-circle"/></svg></li>
+          <li><strong>86</strong><span>языков интерфейса</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-globe"/></svg></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Plans -->
+    <section class="section" id="plans">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 class="section-title">Тарифы Cloud AI Pro</h2>
+          <p class="section-lead">Приложение можно скачать и пользоваться им бесплатно. Подписка Pro открывает всё.</p>
+        </header>
+
+        <div class="plan-list">
+          <div class="plan">
+            <p class="plan-name">Недельный</p>
+            <p class="plan-price"><strong data-price="weekly">Цена в приложении</strong><span data-per="weekly" hidden>за 7 дней</span></p>
+            <p class="plan-note">Разовый платёж. Pro на 7 дней, без автопродления.</p>
+          </div>
+          <div class="plan plan-best">
+            <p class="plan-flag">Выгоднее</p>
+            <p class="plan-name">Годовой</p>
+            <p class="plan-price"><strong data-price="yearly">Цена в приложении</strong><span data-per="yearly" hidden>за год</span></p>
+            <p class="plan-note">Разовый платёж. Pro на год, без автопродления.</p>
+          </div>
+        </div>
+
+        <div class="compare" role="table" aria-label="Что входит: бесплатно и Pro">
+          <div class="compare-row compare-head" role="row">
+            <span role="columnheader">Что входит</span>
+            <span role="columnheader">Бесплатно</span>
+            <span role="columnheader">Pro</span>
+          </div>
+          <div class="compare-row" role="row"><span role="cell">Сообщения в чате</span><span role="cell">Дневной лимит</span><span role="cell">До 1000 в день</span></div>
+          <div class="compare-row" role="row"><span role="cell">Самая умная модель Pro</span><span role="cell"><svg class="icon icon-no" role="img" aria-label="Нет"><use href="assets/img/icons.svg#i-minus"/></svg></span><span role="cell"><svg class="icon icon-yes" role="img" aria-label="Да"><use href="assets/img/icons.svg#i-check"/></svg></span></div>
+          <div class="compare-row" role="row"><span role="cell">Длина сообщения</span><span role="cell">До 16 000 знаков</span><span role="cell">До 64 000 знаков</span></div>
+          <div class="compare-row" role="row"><span role="cell">Память разговора</span><span role="cell">Обычная</span><span role="cell">Вдвое больше</span></div>
+          <div class="compare-row" role="row"><span role="cell">Поиск в интернете</span><span role="cell">3 в день</span><span role="cell">60 в день</span></div>
+          <div class="compare-row" role="row"><span role="cell">Фото и сканирование страниц</span><span role="cell"><svg class="icon icon-yes" role="img" aria-label="Да"><use href="assets/img/icons.svg#i-check"/></svg></span><span role="cell"><svg class="icon icon-yes" role="img" aria-label="Да"><use href="assets/img/icons.svg#i-check"/></svg></span></div>
+          <div class="compare-row" role="row"><span role="cell">Пересказ документов и PDF</span><span role="cell"><svg class="icon icon-no" role="img" aria-label="Нет"><use href="assets/img/icons.svg#i-minus"/></svg></span><span role="cell"><svg class="icon icon-yes" role="img" aria-label="Да"><use href="assets/img/icons.svg#i-check"/></svg></span></div>
+          <div class="compare-row" role="row"><span role="cell">Перевод и создание документов</span><span role="cell"><svg class="icon icon-no" role="img" aria-label="Нет"><use href="assets/img/icons.svg#i-minus"/></svg></span><span role="cell"><svg class="icon icon-yes" role="img" aria-label="Да"><use href="assets/img/icons.svg#i-check"/></svg></span></div>
+          <div class="compare-row" role="row"><span role="cell">Пересказ видео</span><span role="cell"><svg class="icon icon-no" role="img" aria-label="Нет"><use href="assets/img/icons.svg#i-minus"/></svg></span><span role="cell"><svg class="icon icon-yes" role="img" aria-label="Да"><use href="assets/img/icons.svg#i-check"/></svg></span></div>
+          <div class="compare-row" role="row"><span role="cell">Готовые ассистенты</span><span role="cell"><svg class="icon icon-no" role="img" aria-label="Нет"><use href="assets/img/icons.svg#i-minus"/></svg></span><span role="cell"><svg class="icon icon-yes" role="img" aria-label="Да"><use href="assets/img/icons.svg#i-check"/></svg></span></div>
+          <div class="compare-row" role="row"><span role="cell">История чатов</span><span role="cell"><svg class="icon icon-yes" role="img" aria-label="Да"><use href="assets/img/icons.svg#i-check"/></svg></span><span role="cell"><svg class="icon icon-yes" role="img" aria-label="Да"><use href="assets/img/icons.svg#i-check"/></svg></span></div>
+        </div>
+        <p class="compare-note">Лимиты могут меняться. Точные условия показаны в приложении.</p>
+
+        <p class="plans-terms">Оплата разовая, автоматических списаний нет. Когда оплаченный срок закончится, Pro отключится сам. Чтобы продолжить, оплатите новый срок в приложении. Оплата проходит на этом сайте через платёжный сервис FreeKassa.</p>
+      </div>
+    </section>
+
+    <!-- How to subscribe -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 class="section-title">Как оформить подписку</h2>
+          <p class="section-lead">Три простых шага</p>
+        </header>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Выберите тариф в приложении</h3>
+            <p>Кнопка в Cloud AI откроет страницу оплаты на этом сайте.</p>
+          </li>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Оплатите через СБП</h3>
+            <p>Платёж принимает FreeKassa. Платёжные данные мы не получаем и не храним.</p>
+          </li>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Вернитесь в приложение</h3>
+            <p>Pro включится сам. Обычно это занимает меньше минуты.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Questions -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 class="section-title">Вопросы и ответы</h2>
+        </header>
+        <dl class="faq">
+          <div>
+            <dt>Как оплатить подписку?</dt>
+            <dd>Выберите тариф в приложении Cloud AI. Откроется страница оплаты на этом сайте. Платёж принимает FreeKassa.</dd>
+          </div>
+          <div>
+            <dt>Когда включится Pro?</dt>
+            <dd>Сразу после подтверждения платежа, обычно меньше чем через минуту. Вернитесь в приложение, Pro включится сам.</dd>
+          </div>
+          <div>
+            <dt>Нужно ли отменять подписку?</dt>
+            <dd>Нет. Оплата разовая, автоматических списаний нет. Когда оплаченный срок закончится, Pro отключится сам. Срок действия виден в приложении: «Настройки», затем «Управление подпиской».</dd>
+          </div>
+          <div>
+            <dt>Можно ли вернуть деньги?</dt>
+            <dd>Оплата за уже начавшийся период, как правило, не возвращается. Мы вернём деньги, если Pro не включился по нашей вине или оплата списалась дважды либо по ошибке.</dd>
+          </div>
+          <div>
+            <dt>Безопасно ли платить?</dt>
+            <dd>Вы платите по QR-коду через СБП в приложении своего банка. Платёжные данные мы не получаем и не храним.</dd>
+          </div>
+          <div>
+            <dt>Останется ли бесплатная версия?</dt>
+            <dd>Да. Приложением можно пользоваться бесплатно. Подписка нужна, только если хочется больше возможностей.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section class="section" id="support">
+      <div class="wrap">
+        <div class="support">
+          <div>
+            <h2 class="section-title">Поддержка</h2>
+            <p>Вопрос по оплате или подписке? Напишите нам. В письме укажите дату платежа и почту, которую вводили при оплате.</p>
+          </div>
+          <a class="mail" href="mailto:cloudaisolutions008@gmail.com">
+            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-envelope-simple"/></svg>
+            cloudaisolutions008@gmail.com
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./index.html" aria-label="Cloud AI, на главную">
+          <img src="assets/img/logo.png" alt="" width="30" height="30">
+          Cloud AI
+        </a>
+        <p>Помощник с ИИ для учёбы, работы и документов.</p>
+      </div>
+      <nav class="footer-col" aria-label="Приложение">
+        <p>Приложение</p>
+        <a href="https://play.google.com/store/apps/details?id=com.aicloudsolutions.cloud" rel="noopener">Cloud AI в Google Play</a>
+        <a href="#features">Возможности</a>
+        <a href="#plans">Тарифы</a>
+      </nav>
+      <nav class="footer-col" aria-label="Документы">
+        <p>Документы</p>
+        <a href="privacy/index.html">Политика конфиденциальности</a>
+        <a href="terms/index.html">Пользовательское соглашение</a>
+      </nav>
+      <nav class="footer-col" aria-label="Поддержка">
+        <p>Поддержка</p>
+        <a href="contacts/index.html">Контакты</a>
+        <a href="mailto:cloudaisolutions008@gmail.com">cloudaisolutions008@gmail.com</a>
+      </nav>
+    </div>
+    <div class="wrap footer-row">
+      <p>© 2026 AI CLOUD SOLUTIONS</p>
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/home.js"></script>
+</body>
+</html>
