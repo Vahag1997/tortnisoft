@@ -1,6 +1,8 @@
 // The pay page. The app opens it with a token for one order. The page shows
-// the plan and the price the SERVER has for that order, asks for an email and
-// consent, then asks the server for the FreeKassa payment page and goes there.
+// the plan and the price the SERVER has for that order, asks for an email,
+// then asks the server for the payment page and goes there. Pressing the button
+// accepts the terms (the line under it says so), so there is no checkbox. An
+// older copy of the page that still has one keeps working.
 // The price and the plan cannot be changed from this page.
 (function () {
   var billing = window.CloudBilling;
@@ -29,8 +31,7 @@
         document.getElementById('plan-name').textContent = plan.name;
         document.getElementById('plan-price').textContent = result.data.priceString || '';
         document.getElementById('plan-note').textContent =
-          'Разовый платёж за ' + plan.term + '. Автоматических списаний нет: ' +
-          'когда срок закончится, Pro отключится сам.';
+          'Разовый платёж за ' + plan.term + ', без автосписаний.';
         return billing.show(root, 'ready');
       }
       if (result.status === 401 || result.code === 'link_expired') return billing.show(root, 'expired');
@@ -46,7 +47,7 @@
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     emailError.textContent = '';
-    consentError.textContent = '';
+    if (consentError) consentError.textContent = '';
     payError.textContent = '';
     email.removeAttribute('aria-invalid');
 
@@ -57,7 +58,7 @@
       email.focus();
       return;
     }
-    if (!consent.checked) {
+    if (consent && !consent.checked) {
       consentError.textContent = 'Чтобы продолжить, отметьте согласие.';
       consent.focus();
       return;
@@ -102,9 +103,11 @@
     emailError.textContent = '';
     email.removeAttribute('aria-invalid');
   });
-  consent.addEventListener('change', function () {
-    consentError.textContent = '';
-  });
+  if (consent) {
+    consent.addEventListener('change', function () {
+      consentError.textContent = '';
+    });
+  }
 
   document.getElementById('pay-retry').addEventListener('click', load);
   load();

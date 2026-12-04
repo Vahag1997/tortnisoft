@@ -27,17 +27,15 @@
     <div class="panel" id="pay">
       <div data-state="loading" aria-busy="true">
         <p class="visually-hidden">Загружаем ваш заказ</p>
-        <div class="skeleton skeleton-title"></div>
         <div class="skeleton skeleton-card"></div>
         <div class="skeleton skeleton-line"></div>
         <div class="skeleton skeleton-line"></div>
       </div>
 
       <div data-state="ready" hidden>
-        <h1>Оформление подписки</h1>
-        <p class="panel-lead">Проверьте тариф и перейдите к оплате.</p>
+        <h1 class="visually-hidden">Оплата Cloud AI Pro</h1>
 
-        <div class="summary">
+        <div class="summary" style="margin-top: 0">
           <div class="summary-row">
             <p class="summary-name" id="plan-name"></p>
             <p class="summary-price" id="plan-price"></p>
@@ -48,17 +46,8 @@
         <form class="form" id="pay-form" novalidate>
           <div class="field">
             <label for="email">Электронная почта</label>
-            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.ru" aria-describedby="email-hint email-error">
-            <p class="hint" id="email-hint">Нужна для чека и для связи по вопросам платежа.</p>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.ru" aria-describedby="email-error">
             <p class="error" id="email-error" role="alert"></p>
-          </div>
-
-          <div>
-            <label class="check">
-              <input type="checkbox" id="consent" aria-describedby="consent-error">
-              <span>Я принимаю <a href="../terms/index.html" target="_blank" rel="noopener">Пользовательское соглашение</a>.</span>
-            </label>
-            <p class="error" id="consent-error" role="alert"></p>
           </div>
 
           <div>
@@ -69,7 +58,7 @@
 
         <p class="secure">
           <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-lock-simple"/></svg>
-          Платёж принимает FreeKassa, оплата по QR-коду через СБП. Платёжные данные мы не получаем и не храним.
+          <span>Оплата через СБП. Нажимая кнопку, вы принимаете <a href="../terms/index.html" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px">Пользовательское соглашение</a>.</span>
         </p>
       </div>
 
@@ -115,6 +104,6 @@
 
   <script src="../assets/config.js"></script>
   <script src="../assets/billing.js"></script>
-  <script src="../assets/pay.js"></script>
+  <script src="../assets/pay.js?v=2"></script>
 </body>
 </html>
