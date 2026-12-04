@@ -11,7 +11,7 @@
   <link rel="icon" href="../assets/img/favicon.png" type="image/png">
   <link rel="preload" href="../assets/fonts/lato-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/styles.css?v=2">
 </head>
 <body>
   <header class="header">
@@ -48,6 +48,12 @@
             <label for="email">Электронная почта</label>
             <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.ru" aria-describedby="email-error">
             <p class="error" id="email-error" role="alert"></p>
+            <div class="mail-chips" id="email-chips" aria-label="Быстрый выбор почты">
+              <button class="mail-chip" type="button" data-domain="gmail.com">@gmail.com</button>
+              <button class="mail-chip" type="button" data-domain="mail.ru">@mail.ru</button>
+              <button class="mail-chip" type="button" data-domain="yandex.ru">@yandex.ru</button>
+            </div>
+            <p class="field-hint">Почта нужна банку. Рекламу не шлём.</p>
           </div>
 
           <div>
@@ -60,6 +66,15 @@
           <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-lock-simple"/></svg>
           <span>Оплата через СБП. Нажимая кнопку, вы принимаете <a href="../terms/index.html" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px">Пользовательское соглашение</a>.</span>
         </p>
+
+        <div class="next">
+          <p class="next-title">Дальше</p>
+          <ol>
+            <li>Выберите свой банк</li>
+            <li>В банке получателем будет GdVel. Это наш платёжный сервис, так и должно быть.</li>
+            <li>На оплату 4 минуты</li>
+          </ol>
+        </div>
       </div>
 
       <div class="state" data-state="paid" hidden>
@@ -104,6 +119,6 @@
 
   <script src="../assets/config.js"></script>
   <script src="../assets/billing.js"></script>
-  <script src="../assets/pay.js?v=3"></script>
+  <script src="../assets/pay.js?v=4"></script>
 </body>
 </html>

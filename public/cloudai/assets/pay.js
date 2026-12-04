@@ -23,6 +23,23 @@
 
   var EMAIL = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,180}\.[^\s@<>"']{2,24}$/;
 
+  // The email typed last time is kept in this browser, so a buyer who comes
+  // back only has to press the button.
+  var EMAIL_KEY = 'cloudai.pay.email';
+  function savedEmail() {
+    try {
+      var value = window.localStorage.getItem(EMAIL_KEY) || '';
+      return EMAIL.test(value) ? value : '';
+    } catch (error) {
+      return '';
+    }
+  }
+  function keepEmail(value) {
+    try {
+      window.localStorage.setItem(EMAIL_KEY, value);
+    } catch (error) {}
+  }
+
   // The plan picked on the home page, asked for once. Whatever the answer,
   // the page then shows the order it has.
   function pickPlan() {
@@ -54,7 +71,16 @@
         document.getElementById('plan-price').textContent = result.data.priceString || '';
         document.getElementById('plan-note').textContent =
           'Разовый платёж за ' + plan.term + ', без автосписаний.';
-        return billing.show(root, 'ready');
+        billing.show(root, 'ready');
+        if (!email.value) email.value = savedEmail();
+        // An empty field gets the cursor at once; a filled one is left alone,
+        // so the keyboard does not cover the button.
+        if (!email.value) {
+          try {
+            email.focus({ preventScroll: true });
+          } catch (error) {}
+        }
+        return;
       }
       if (result.status === 401 || result.code === 'link_expired') return billing.show(root, 'expired');
       billing.show(root, 'error');
@@ -86,6 +112,7 @@
       return;
     }
 
+    keepEmail(value);
     busy(true);
     billing.call('/web/pay', { token: token, email: value }).then(function (result) {
       var url = result.data && result.data.url;
@@ -128,6 +155,38 @@
   if (consent) {
     consent.addEventListener('change', function () {
       consentError.textContent = '';
+    });
+  }
+
+  // Puts the cursor after the name. An email field refuses this in most
+  // browsers, so for that one moment the field is a plain text field.
+  function putCursor(at) {
+    try {
+      email.setSelectionRange(at, at);
+    } catch (error) {
+      try {
+        email.type = 'text';
+        email.setSelectionRange(at, at);
+      } catch (error2) {}
+      email.type = 'email';
+    }
+  }
+
+  // The mail buttons: "ivan" + "@mail.ru" = "ivan@mail.ru". A mail service
+  // typed before is replaced. With an empty field the cursor goes before "@".
+  var chips = document.getElementById('email-chips');
+  if (chips) {
+    chips.addEventListener('click', function (event) {
+      var chip = event.target && event.target.closest ? event.target.closest('[data-domain]') : null;
+      if (!chip) return;
+      var name = email.value.trim().split('@')[0];
+      email.value = name + '@' + chip.getAttribute('data-domain');
+      emailError.textContent = '';
+      email.removeAttribute('aria-invalid');
+      try {
+        email.focus({ preventScroll: true });
+        putCursor(name.length);
+      } catch (error) {}
     });
   }
 
