@@ -12,6 +12,21 @@
   <link rel="preload" href="../assets/fonts/lato-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/styles.css?v=2">
+  <style>
+    /* Payment logos on the pay buttons, each on a small white plate so the
+       brand colours read on the dark and orange buttons. */
+    .pay-logos { display: inline-flex; gap: 6px; flex: none; }
+    .pay-logo { display: inline-flex; align-items: center; justify-content: center; height: 26px; padding: 0 7px; border-radius: 7px; background: #ffffff; }
+    .pay-logo img { display: block; height: 15px; width: auto; }
+    .pay-logo-sbp img { height: 18px; }
+    /* Small phones: tighter, so the card button keeps its words and three logos. */
+    @media (max-width: 380px) {
+      #pay-button, #card-button { padding: 0 14px; gap: 8px; }
+      .pay-logos { gap: 4px; }
+      .pay-logo { padding: 0 5px; }
+      .pay-logo img { height: 13px; }
+    }
+  </style>
 </head>
 <body>
   <header class="header">
@@ -57,18 +72,29 @@
           </div>
 
           <div>
-            <button class="btn btn-primary btn-block" type="submit" id="pay-button">Перейти к оплате</button>
+            <button class="btn btn-primary btn-block" type="submit" id="pay-button">
+              <span data-label>Перейти к оплате</span>
+              <span class="pay-logos" aria-hidden="true"><span class="pay-logo pay-logo-sbp"><img src="../assets/img/pay/sbp.svg" alt="" width="36" height="18"></span></span>
+            </button>
+            <button class="btn btn-quiet btn-block" type="button" id="card-button" style="display: none; margin-top: 10px">
+              <span data-label>Оплатить картой</span>
+              <span class="pay-logos" aria-hidden="true">
+                <span class="pay-logo"><img src="../assets/img/pay/mir.svg" alt="" width="50" height="15"></span>
+                <span class="pay-logo"><img src="../assets/img/pay/visa.svg" alt="" width="46" height="15"></span>
+                <span class="pay-logo"><img src="../assets/img/pay/mastercard.svg" alt="" width="24" height="15"></span>
+              </span>
+            </button>
             <p class="notice is-error" id="pay-error" role="alert"></p>
           </div>
         </form>
 
         <p class="secure">
           <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-lock-simple"/></svg>
-          <span>Оплата через СБП. Нажимая кнопку, вы принимаете <a href="../terms/index.html" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px">Пользовательское соглашение</a>.</span>
+          <span><span id="pay-way">Оплата через СБП</span>. Нажимая кнопку, вы принимаете <a href="../terms/index.html" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px">Пользовательское соглашение</a>.</span>
         </p>
 
         <div class="next">
-          <p class="next-title">Дальше</p>
+          <p class="next-title" id="next-title">Дальше</p>
           <ol>
             <li>Выберите свой банк</li>
             <li>В банке получателем будет GdVel. Это наш платёжный сервис, так и должно быть.</li>
@@ -119,6 +145,6 @@
 
   <script src="../assets/config.js"></script>
   <script src="../assets/billing.js"></script>
-  <script src="../assets/pay.js?v=4"></script>
+  <script src="../assets/pay.js?v=5"></script>
 </body>
 </html>

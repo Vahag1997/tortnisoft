@@ -3,6 +3,9 @@
 // then asks the server for the payment page and goes there. Pressing the button
 // accepts the terms (the line under it says so), so there is no checkbox. An
 // older copy of the page that still has one keeps working.
+// With cards switched on at the server the page has a second button, "pay by
+// card", with the card price (FreeKassa adds its card fee on top). СБП stays
+// the main button: it costs the buyer nothing extra.
 // The price cannot be changed from this page. The plan can: a buyer who went
 // to the home page and pressed a plan there comes back with "?plan=yearly",
 // and the server gives the same phone an order for that plan.
@@ -16,10 +19,17 @@
   var email = document.getElementById('email');
   var consent = document.getElementById('consent');
   var button = document.getElementById('pay-button');
+  var cardButton = document.getElementById('card-button');
   var emailError = document.getElementById('email-error');
   var consentError = document.getElementById('consent-error');
   var payError = document.getElementById('pay-error');
-  var buttonText = button.textContent;
+  // The words of each button sit in [data-label]; the payment logos beside
+  // them stay untouched.
+  var label = function (el) {
+    return el ? el.querySelector('[data-label]') || el : null;
+  };
+  var buttonText = label(button).textContent;
+  var cardText = cardButton ? label(cardButton).textContent : '';
 
   var EMAIL = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,180}\.[^\s@<>"']{2,24}$/;
 
@@ -71,6 +81,7 @@
         document.getElementById('plan-price').textContent = result.data.priceString || '';
         document.getElementById('plan-note').textContent =
           'Разовый платёж за ' + plan.term + ', без автосписаний.';
+        showCard(result.data.card);
         billing.show(root, 'ready');
         if (!email.value) email.value = savedEmail();
         // An empty field gets the cursor at once; a filled one is left alone,
@@ -87,13 +98,40 @@
     });
   }
 
-  function busy(on) {
+  // Cards are offered only when the server says so and gives their price.
+  function showCard(card) {
+    if (!cardButton) return;
+    var on = Boolean(card && card.priceString);
+    cardButton.style.display = on ? '' : 'none';
+    if (!on) return;
+    buttonText = 'Оплатить по СБП';
+    label(button).textContent = buttonText;
+    cardText = 'Картой · ' + card.priceString;
+    label(cardButton).textContent = cardText;
+    var way = document.getElementById('pay-way');
+    if (way) way.textContent = 'Оплата через СБП или банковской картой';
+    var next = document.getElementById('next-title');
+    if (next) next.textContent = 'Если платите по СБП';
+  }
+
+  function busy(on, method) {
     button.disabled = on;
-    button.textContent = on ? 'Переходим к оплате…' : buttonText;
+    if (cardButton) cardButton.disabled = on;
+    label(button).textContent = on && method !== 'card' ? 'Переходим к оплате…' : buttonText;
+    if (cardButton) label(cardButton).textContent = on && method === 'card' ? 'Переходим к оплате…' : cardText;
   }
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
+    pay('sbp');
+  });
+  if (cardButton) {
+    cardButton.addEventListener('click', function () {
+      pay('card');
+    });
+  }
+
+  function pay(method) {
     emailError.textContent = '';
     if (consentError) consentError.textContent = '';
     payError.textContent = '';
@@ -113,9 +151,17 @@
     }
 
     keepEmail(value);
-    busy(true);
-    billing.call('/web/pay', { token: token, email: value }).then(function (result) {
+    busy(true, method);
+    billing.call('/web/pay', { token: token, email: value, method: method }).then(function (result) {
       var url = result.data && result.data.url;
+      // Switching from СБП to card makes a new order: its token is kept, so
+      // the page, if opened again, shows that order.
+      if (result.ok && result.data && result.data.token) {
+        token = result.data.token;
+        try {
+          window.sessionStorage.setItem('cloudai.pay.token', token);
+        } catch (error) {}
+      }
       // Only a secure (https) link from our server is followed. The local
       // preview on this computer has no https, so there the pretend payment
       // page of the same preview is allowed too.
@@ -145,7 +191,7 @@
             ? 'Нет связи с сервером. Проверьте интернет и нажмите ещё раз.'
             : 'Платёжный сервис сейчас недоступен. Попробуйте ещё раз чуть позже.';
     });
-  });
+  }
 
   // A fixed mistake stops being shown at once.
   email.addEventListener('input', function () {
