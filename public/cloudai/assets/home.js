@@ -11,7 +11,7 @@
     return whole + ' ₽';
   }
 
-  ['weekly', 'yearly'].forEach(function (plan) {
+  ['weekly', 'monthly', 'yearly'].forEach(function (plan) {
     var value = Number(prices[plan]);
     if (!(value > 0)) return;
     var price = document.querySelector('[data-price="' + plan + '"]');

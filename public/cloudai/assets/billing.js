@@ -75,6 +75,7 @@
 
   var PLANS = {
     weekly: { name: 'Cloud AI Pro, недельный', term: '7 дней' },
+    monthly: { name: 'Cloud AI Pro, месячный', term: '30 дней' },
     yearly: { name: 'Cloud AI Pro, годовой', term: '1 год' },
   };
 
