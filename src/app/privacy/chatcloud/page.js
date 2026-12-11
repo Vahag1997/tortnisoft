@@ -78,6 +78,17 @@ export default function PrivacyPolicyPage() {
             provide the result, maintain service functionality, comply with legal
             obligations, or prevent abuse.
           </li>
+          <li>
+            <strong>Files you attach to a chat:</strong> To let you keep asking
+            about a file throughout a conversation, the text read from a file you
+            attach (documents, spreadsheets, presentations, PDFs) is stored on our
+            servers together with the conversation it belongs to. It is kept for
+            90 days after the last time the file was used in a chat, and then
+            deleted automatically. When you delete a chat in the app, the files
+            attached to that chat are deleted from our servers too. Files are
+            never used to train AI models and are linked only to your device (or
+            your account, if you are signed in).
+          </li>
         </ul>
 
         <h2 className="text-xl font-semibold mt-8 mb-2">Sharing</h2>
