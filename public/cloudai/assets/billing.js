@@ -79,7 +79,21 @@
     yearly: { name: 'Cloud AI Pro, годовой', term: '1 год' },
   };
 
+  // Russian plural of "монета": 1 монета, 2 монеты, 5 монет.
+  function coinWord(n) {
+    var last = n % 10, lastTwo = n % 100;
+    if (last === 1 && lastTwo !== 11) return 'монета';
+    if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return 'монеты';
+    return 'монет';
+  }
+
   function plan(id) {
+    // A Create studio coin pack: "coins_60" = 60 coins.
+    var coins = /^coins_(\d{1,5})$/.exec(String(id || ''));
+    if (coins) {
+      var n = Number(coins[1]);
+      return { name: n + ' ' + coinWord(n) + ' для студии Cloud AI', coins: n };
+    }
     return PLANS[id] || PLANS.weekly;
   }
 

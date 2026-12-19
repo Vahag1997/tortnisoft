@@ -74,13 +74,18 @@
     if (wanted) return pickPlan().then(load);
     billing.call('/web/order', { token: token }).then(function (result) {
       if (result.ok && result.data) {
+        var plan = billing.plan(result.data.plan);
+        if (plan.coins) {
+          document.getElementById('paid-title').textContent = 'Монеты уже оплачены';
+          document.getElementById('paid-lead').textContent = 'Вернитесь в приложение: монеты появятся сами.';
+        }
         if (result.data.status === 'paid') return billing.show(root, 'paid');
         if (result.data.status === 'closed') return billing.show(root, 'expired');
-        var plan = billing.plan(result.data.plan);
         document.getElementById('plan-name').textContent = plan.name;
         document.getElementById('plan-price').textContent = result.data.priceString || '';
-        document.getElementById('plan-note').textContent =
-          'Разовый платёж за ' + plan.term + ', без автосписаний.';
+        document.getElementById('plan-note').textContent = plan.coins
+          ? 'Разовый платёж. Монеты придут в приложение сразу после оплаты и не сгорают.'
+          : 'Разовый платёж за ' + plan.term + ', без автосписаний.';
         showCard(result.data.card);
         billing.show(root, 'ready');
         if (!email.value) email.value = savedEmail();
